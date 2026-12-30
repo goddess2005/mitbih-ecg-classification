@@ -91,9 +91,9 @@ All experiment settings are stored in configs/default.yaml. Important sections a
 - features: beat segment limits, morphology length, and local RR radius.
 - models: logistic-regression and random-forest hyperparameters.
 
-The default random seed is 42. Configuration loading checks that training and test record lists are disjoint. The data cache is placed outside version control and the generated artifacts are ignored by Git.
+The default random seed is 42. Configuration loading checks that training and test record lists are disjoint. The data cache is placed outside version control, and generated artifacts and locally rendered deliverables are ignored by Git.
 
-Student details and the GitHub URL are used only when building the PDF report. Fill them in the project section before final submission.
+Student details and the GitHub URL are used only when building the PDF report. The default configuration already contains the final course-submission values; update them only if the report metadata changes.
 
 ## Run the complete workflow
 
@@ -144,7 +144,7 @@ This command reads artifacts/results.json and artifacts/figures, generates the E
 - deliverables/ECG_Beat_Classification_Report.pdf
 - deliverables/README_Code_Documentation.pdf
 
-The generated Markdown report source is stored under artifacts/report_source for inspection; the public deliverables folder contains only the two required PDF files.
+The generated Markdown report source is stored under artifacts/report_source for inspection. The deliverables folder contains the two required PDF files for course submission and is excluded from version control.
 
 ## Algorithm details
 
@@ -249,7 +249,7 @@ The Python launcher may not have been enabled during installation. Call the envi
 
 If the virtual environment has not yet been created, use the full installed Python path once:
 
-    "C:\Users\YOUR_USER\AppData\Local\Programs\Python\Python312\python.exe" -m venv .venv
+    & "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv
 
 ### PowerShell blocks Activate.ps1
 

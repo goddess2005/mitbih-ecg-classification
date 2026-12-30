@@ -6,3 +6,4 @@ data/
 artifacts/
 *.joblib
 .DS_Store
+deliverables/
