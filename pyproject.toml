@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mitbih-ecg-course-project"
+version = "1.0.0"
+description = "MIT-BIH binary ECG heartbeat classification course project"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "matplotlib==3.10.3",
+  "wfdb==4.3.0",
+  "pandas==2.2.3",
+  "scikit-learn==1.6.1",
+  "PyYAML==6.0.2",
+  "reportlab==4.4.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,61 @@
+project:
+  title: "Beat-Level Normal and Abnormal ECG Classification on MIT-BIH"
+  course: "Biomedical Signal Processing, Fall 2026"
+  student_name: "Lin Huasheng"
+  student_id: "2315104023"
+  submission_date: "3 January 2027"
+  github_url: "https://github.com/goddess2005/mitbih-ecg-classification"
+  random_seed: 42
+
+paths:
+  data_dir: "../work/mitdb"
+  artifacts_dir: "artifacts"
+  reports_dir: "deliverables"
+
+dataset:
+  database: "mitdb"
+  sampling_frequency_hz: 360
+  train_records: [101, 106, 108, 109, 112, 114, 115, 116, 118, 119, 122, 124, 201, 203, 205, 207, 208, 209, 215, 220, 223, 230]
+  test_records: [100, 103, 105, 111, 113, 117, 121, 123, 200, 202, 210, 212, 213, 214, 219, 221, 228, 231, 232, 233, 234]
+
+preprocessing:
+  lowcut_hz: 0.5
+  highcut_hz: 40.0
+  filter_order: 4
+
+pan_tompkins:
+  bandpass_low_hz: 5.0
+  bandpass_high_hz: 15.0
+  bandpass_order: 3
+  integration_window_s: 0.15
+  candidate_min_distance_s: 0.20
+  refractory_s: 0.20
+  t_wave_window_s: 0.36
+  t_wave_slope_ratio: 0.5
+  log_gap_min_fraction: 0.35
+  log_gap_max_fraction: 0.85
+  search_radius_s: 0.12
+  match_tolerance_s: 0.15
+
+features:
+  segment_before_s: 0.25
+  segment_after_s: 0.45
+  morphology_samples: 64
+  local_rr_radius: 3
+
+models:
+  logistic:
+    C: 1.0
+    max_iter: 2000
+    class_weight: "balanced"
+  random_forest:
+    n_estimators: 300
+    max_depth: 15
+    min_samples_leaf: 5
+    class_weight: "balanced_subsample"
+    n_jobs: -1
+
+reporting:
+  figures:
+    waveform_dpi: 180
+    report_width_inches: 6.5
