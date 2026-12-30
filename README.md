@@ -144,7 +144,7 @@ This command reads artifacts/results.json and artifacts/figures, generates the E
 - deliverables/ECG_Beat_Classification_Report.pdf
 - deliverables/README_Code_Documentation.pdf
 
-The course report is also saved in Markdown form as deliverables/ECG_Beat_Classification_Report.md for inspection.
+The generated Markdown report source is stored under artifacts/report_source for inspection; the public deliverables folder contains only the two required PDF files.
 
 ## Algorithm details
 

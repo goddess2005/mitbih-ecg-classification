@@ -539,9 +539,8 @@ def build_documents(config_path: str | Path | None = None) -> Dict[str, str]:
     readme_pdf = reports / "README_Code_Documentation.pdf"
     markdown_to_pdf(readme_path, readme_pdf, "Code Documentation and README")
 
-    shutil.copy2(report_markdown_path, reports / "ECG_Beat_Classification_Report.md")
     return {
         "course_report_pdf": str(report_pdf),
         "readme_pdf": str(readme_pdf),
-        "course_report_markdown": str(reports / "ECG_Beat_Classification_Report.md"),
+        "course_report_markdown": str(report_markdown_path),
     }
